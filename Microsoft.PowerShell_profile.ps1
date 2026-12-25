@@ -150,10 +150,6 @@ Measure-CodeExecution { Import-Module DirColors }
 Measure-CodeExecution { Import-Module cd-extras }
 Measure-CodeExecution { Invoke-Expression (&starship init powershell) }
 
-# ----------------------------------------
-# ---- Set alias ----
-
-Set-Alias ll ls
 
 # ----------------------------------------
 # ---- Python usage ----
@@ -182,3 +178,12 @@ function global:prompt {
     # 调用原 prompt
     & $global:__originalPrompt
 }
+
+
+# ----------------------------------------
+# ---- Customize Setup ----
+
+Set-Alias ll ls
+Set-PSReadLineOption -Colors @{ InlinePrediction = "#ff594e" }
+
+# Finish.
