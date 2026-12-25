@@ -40,6 +40,28 @@ function Format-Size {
 
 # Quickly get the stat for the dir
 function Get-DirStat {
+    <#
+    .SYNOPSIS
+        统计目录内文件数量和大小。
+
+    .DESCRIPTION
+        默认递归统计指定目录下的文件数量和总大小。
+
+    .PARAMETER Path
+        要统计的目录路径。
+
+    .PARAMETER NoRecurse
+        只统计当前层，不递归子目录。
+
+    .PARAMETER Filter
+        只统计匹配的文件，默认 '*'。
+
+    .EXAMPLE
+        Get-DirStat C:\projects
+
+    .EXAMPLE
+        Get-DirStat C:\projects -NoRecurse -Filter *.log
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory, Position = 0)]
@@ -101,6 +123,25 @@ function Start-Compile {
  & "C:\msys64\msys2_shell.cmd" -defterm -here -no-start -ucrt64 -shell zsh   
 }
 
+# Make UV using tuna source
+function UV-Use-Source {
+
+    $uvConfigDir = "$env:APPDATA\uv"
+
+    New-Item -ItemType Directory -Force -Path $uvConfigDir
+
+    $configContent = @"
+[[index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+"@
+
+    Set-Content -Path "$uvConfigDir\uv.toml" -Value $configContent
+
+    Write-Host $configContent
+
+}
+
 
 # ----------------------------------------
 # ---- Startups ----
@@ -115,7 +156,7 @@ Measure-CodeExecution { Invoke-Expression (&starship init powershell) }
 Set-Alias ll ls
 
 # ----------------------------------------
-# ---- Set UV ----
+# ---- Python usage ----
 
 # 保存原 prompt
 $global:__originalPrompt = $function:prompt
@@ -140,22 +181,4 @@ function global:prompt {
 
     # 调用原 prompt
     & $global:__originalPrompt
-}
-
-function UV-Use-Source {
-
-    $uvConfigDir = "$env:APPDATA\uv"
-
-    New-Item -ItemType Directory -Force -Path $uvConfigDir
-
-    $configContent = @"
-[[index]]
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
-default = true
-"@
-
-    Set-Content -Path "$uvConfigDir\uv.toml" -Value $configContent
-
-    Write-Host $configContent
-
 }
