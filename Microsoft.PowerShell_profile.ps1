@@ -184,6 +184,11 @@ function global:prompt {
 # ---- Customize Setup ----
 
 Set-Alias ll ls
+
+# Light readline option
 Set-PSReadLineOption -Colors @{ InlinePrediction = "#ff594e" }
+
+# Tab in menu, like linux
+Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
 
 # Finish.
